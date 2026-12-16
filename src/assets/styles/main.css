@@ -90,6 +90,11 @@ body, #app {
 
 }
 
+.left-div,
+.button-container {
+    border: 1px solid var(--panel-border-color);
+}
+
 .left-div {
     flex-shrink: 0;
     width: 100%;
@@ -320,8 +325,6 @@ body, #app {
     padding: 8px;
     background: var(--project-item-bg-color);
     border-radius: 16px;
-
-    border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .button-container:hover {

@@ -7,7 +7,7 @@
     --purple-text-color: #6c63ff;
     --text-bg-color: #e3e8f0;
     --icon-bg-color: #f0f4fa;
-    --pop-up-box-shadow: #e6e6e6;
+    --panel-border-color: rgba(0, 0, 0, 0.1);
     --tab-button-bg-color: #ffffff;
     --tab-button-hover-bg-color: #f0f4fa;
     --tab-button-selected-bg-color: #84b5db;
@@ -36,7 +36,7 @@ html[data-theme="dark"] {
     --purple-text-color: #747bff;
     --text-bg-color: rgb(26, 4, 48);
     --icon-bg-color: rgb(19, 20, 24);
-    --pop-up-box-shadow: rgb(52, 52, 52);
+    --panel-border-color: rgba(255, 255, 255, 0.1);
     --tab-button-bg-color: rgb(19, 20, 24);
     --tab-button-hover-bg-color: rgb(31, 33, 35);
     --tab-button-selected-bg-color: rgba(255, 255, 255, 0.873);
