@@ -6,12 +6,22 @@ function dateOnly(value: string) {
   if (Number.isFinite(timestamp)) return new Date(timestamp).toISOString().slice(0, 10)
 }
 
+function xmlBase(element: Element, responseUrl: string) {
+  const bases: string[] = []
+  for (let node: Element | null = element; node; node = node.parentElement) {
+    const base = node.getAttributeNS('http://www.w3.org/XML/1998/namespace', 'base')
+    if (base) bases.push(base)
+  }
+  return bases.reduceRight((parent, base) => webUrl(base, parent) ?? parent, responseUrl)
+}
+
 function parseItem(item: Element, base: string): BlogPost | undefined {
   const children = Array.from(item.children)
   const text = (name: string) => children.find(node => node.localName === name)?.textContent?.trim() ?? ''
   const alternate = children.find(node => node.localName === 'link' &&
     (!node.hasAttribute('rel') || node.getAttribute('rel') === 'alternate'))
-  const link = webUrl(alternate?.getAttribute('href') || alternate?.textContent || '', base)
+  const linkBase = alternate ? xmlBase(alternate, base) : base
+  const link = webUrl(alternate?.getAttribute('href') || alternate?.textContent || '', linkBase)
     ?? webUrl(text('guid'))
   if (!link) return
 
