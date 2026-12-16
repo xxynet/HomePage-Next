@@ -25,6 +25,9 @@ function parseItem(item: Element, base: string): BlogPost | undefined {
     ?? webUrl(text('guid'))
   if (!link) return
 
+  const title = children.find(node => node.localName === 'title')
+  const titleText = title?.textContent?.trim() ?? ''
+  const isHtmlTitle = item.localName === 'entry' && title?.getAttribute('type') === 'html'
   const description = parseHtml(text('description') || text('summary'))
   const content = parseHtml(text('encoded') || text('content'))
   const media = children.find(node =>
@@ -36,7 +39,7 @@ function parseItem(item: Element, base: string): BlogPost | undefined {
     node.getAttribute('type')?.startsWith('image/'))
 
   return {
-    title: text('title'),
+    title: isHtmlTitle ? parseHtml(titleText).text : titleText,
     link,
     date: dateOnly(text('pubDate') || text('published') || text('updated') || text('date')),
     excerpt: description.text || content.text.slice(0, 300),
