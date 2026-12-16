@@ -26,6 +26,7 @@ npm run dev
 | [profile.ts](src/config/profile.ts) | 侧栏、欢迎语、社交链接和贡献图 |
 | [projects.ts](src/config/projects.ts) | 项目卡片分组和技能图 |
 | [intro.ts](src/config/intro.ts) | 个人介绍、兴趣和语言能力 |
+| [blog.ts](src/config/blog.ts) | WordPress 或 RSS 文章源、显示选项和文案 |
 | [faq.ts](src/config/faq.ts) | 常见问题与回答 |
 
 字段类型见 [types/config.ts](src/types/config.ts) 和 [types/content.ts](src/types/content.ts)。可将图片和音效放在 `public/` 下，使用相对路径，例如 `img/blog.svg`。内置图标从 [assets/icons](src/assets/icons) 导入。仅使用可信链接。
@@ -42,7 +43,7 @@ npm run dev
 | `sounds` | 移除对应字段可关闭单个音效，设为 `{}` 可关闭全部音效 |
 | `theme` | `enabled` 控制图标按钮是否显示，`actions` 按点击后切换到的主题配置图标和提示文字。`defaultMode` 可选 `auto`、`light`、`dark`。`auto` 在加载时按照本地小时和 `nightStart`、`nightEnd` 判断。手动选择保存在 `localStorage` 的 `homepage-theme`，优先于默认值 |
 
-每个标签页可任意组合 `cards`、`image`、`article` 和 `faq` 区块。以下对象可加入任意 `sections` 数组。
+每个标签页可任意组合 `cards`、`image`、`article`、`blog` 和 `faq` 区块。以下对象可加入任意 `sections` 数组。
 
 ```ts
 {
@@ -55,6 +56,25 @@ npm run dev
 ```
 
 富文本由普通字符串和对象组成。例如 `['Hello ', { text: 'World', style: 'accent' }]`。可用样式有 `gradient`、`accent`、`badge`、`highlight`。链接使用 `{ text: 'Example', href: 'https://example.org' }`。所有文本按纯文本渲染。
+
+### 博客数据源
+
+在 [blog.ts](src/config/blog.ts) 中将 `enabled` 设为 `false` 可隐藏标签页。修改 `label` 可更改标签名，区块中的 `url` 用于跳转到博客。每个区块选择一个 `source`。从旧配置迁移时，用 `source` 替换 `api`，将原接口地址填入 `source.url`。
+
+```ts
+source: { type: 'wordpress', url: 'https://example.org/wp-json/wp/v2/posts' },
+// 或使用 RSS / Atom 订阅地址
+// source: { type: 'rss', url: 'https://example.org/atom.xml' },
+```
+
+浏览器会直接请求数据源。跨域时，数据源需要通过 CORS 允许主页访问。
+
+- **WordPress** 按页请求，需向浏览器公开 `X-WP-TotalPages` 响应头以支持分页。封面使用文章特色图片。
+- **RSS / Atom** 一次加载订阅文件，在浏览器中分页。只能展示订阅文件包含的文章。封面依次取自媒体缩略图、图片附件、摘要或正文中的图片，没有图片时不显示封面。
+
+- 修改 `title`、`icon` 和 `labels` 自定义标题、图标和文案。页码文案中请保留 `{page}` 和 `{total}`。将 `labels.visit` 留空可隐藏博客链接。
+- 用 `pageSize` 设置每页篇数（1–100），用 `showDate`、`showExcerpt`、`showCover` 和 `openInNewTab` 控制日期、摘要、封面和新标签页打开方式。
+- 打开标签页或翻页时加载文章。`timeoutMs` 为请求超时毫秒数，`cacheDuration` 为缓存秒数（默认 1800，设为 0 可禁用）。刷新失败时保留该页上次缓存的内容。发布文章后无需重新构建主页。
 
 ## 发布
 

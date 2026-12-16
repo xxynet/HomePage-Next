@@ -4,6 +4,7 @@ import { theme } from './theme'
 import { profile, header } from './profile'
 import { projects } from './projects'
 import { intro } from './intro'
+import { blog } from './blog'
 import { faq } from './faq'
 
 export const site: Site = {
@@ -12,6 +13,6 @@ export const site: Site = {
   sounds,
   profile,
   header,
-  tabs: [projects, intro, faq],
+  tabs: [projects, intro, ...(blog.enabled ? [blog] : []), faq],
   footer,
 }

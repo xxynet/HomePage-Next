@@ -19,7 +19,7 @@ const open = ref(false)
       <Header v-model="open" :header="header" :profile="profile" :theme="theme" />
       <TabBar v-model="active" :tabs="tabs" />
       <div v-for="(tab, i) in tabs" v-show="active === i" :key="i" class="content-active">
-        <ContentSection v-for="(section, j) in tab.sections" :key="j" :section="section" />
+        <ContentSection v-for="(section, j) in tab.sections" :key="j" :section="section" :active="active === i" />
       </div>
       <Footer v-if="footer.length" :parts="footer" />
     </main>
