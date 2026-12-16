@@ -1,0 +1,115 @@
+@media (max-width: 1000px) {
+
+    .projectItem {
+        width: 100%;
+    }
+
+}
+
+@media (max-width: 800px) {
+
+    .right {
+        width: 100%;
+    }
+    .tanChiShe {
+        width: 100%;
+    }
+    .description {
+        font-size: 16px;
+    }
+
+    .welcome {
+        font-size: 48px;
+
+    }
+
+    .button-container {
+        margin: 20px 0;
+        padding: 6px;
+        gap: 8px;
+    }
+
+    .tab-button {
+        padding: 10px 16px;
+        font-size: 14px;
+        min-height: 40px;
+    }
+
+    .projectItemLeft p {
+        font-size: 14px;
+    }
+
+    .projectItemLeft h3 {
+
+        font-size: 15px;
+    }
+
+    .projectList {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .faq-question {
+        padding: 16px;
+        font-size: 14px;
+    }
+
+    .faq-answer {
+        font-size: 14px;
+    }
+
+    .faq-answer p {
+        --answer-inset: 16px;
+    }
+
+    .left {
+        position: fixed;
+        z-index: 9999;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        background: none;
+        transition: all 0.3s linear;
+    }
+
+    .left-main {
+        position: absolute;
+        float: left;
+        width: 60vw;
+
+        left: -60vw;
+
+        padding: 15px;
+        box-sizing: border-box;
+        background: var(--main-bg-color);
+        transition: all 0.25s ease-out;
+    }
+
+    .left-open {
+        pointer-events: auto;
+        background: rgba(100, 100, 100, 0.5);
+    }
+
+    .left-main-open {
+        left: 0;
+    }
+
+}
+
+@media (max-width: 800px) {
+  .menu { display: flex; }
+  .left:not(.left-open) { visibility: hidden; }
+  .left-main { width: min(320px, 85vw); left: min(-320px, -85vw); }
+  .left-main-open { left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+@media (min-width: 375px) and (max-width: 430px) {
+  .iconContainer { gap: 5px; }
+  .iconItem { width: 34px; }
+  .iconItemLong { min-width: 0; padding: 0 5px; }
+}

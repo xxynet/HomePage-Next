@@ -1,0 +1,56 @@
+:root {
+    --main-bg-color: #f5f7fa;
+    --main-text-color: #222831;
+    --gradient-start: #4f8cff;
+    --gradient-middle: #a084e8;
+    --gradient-end: #f7b267;
+    --purple-text-color: #6c63ff;
+    --text-bg-color: #e3e8f0;
+    --icon-bg-color: #f0f4fa;
+    --pop-up-box-shadow: #e6e6e6;
+    --tab-button-bg-color: #ffffff;
+    --tab-button-hover-bg-color: #f0f4fa;
+    --tab-button-selected-bg-color: #84b5db;
+    --tab-button-text-color: #222831;
+    --project-item-bg-color: #ffffff;
+    --project-item-hover-color: #f0f4fa;
+    --project-item-left-title-color: #222831;
+    --project-item-left-text-color: #6c757d;
+    --footer-text-color: #8a99b3;
+    --footer-text-hover-color: #819ed0;
+    --icon-1-hover-color: #e3e8f0;
+    --icon-2-hover-color: #e3e8f0;
+    --icon-3-hover-color: #e3e8f0;
+    --icon-4-hover-color: #e3e8f0;
+    --icon-5-hover-color: #e3e8f0;
+    --icon-6-hover-color: #e3e8f0;
+}
+
+html[data-theme="dark"] {
+    --main-bg-color: rgb(0, 0, 0);
+    --main-text-color: #fff;
+
+    --gradient-start: #4f8cff;
+    --gradient-middle: #a084e8;
+    --gradient-end: #f7b267;
+    --purple-text-color: #747bff;
+    --text-bg-color: rgb(26, 4, 48);
+    --icon-bg-color: rgb(19, 20, 24);
+    --pop-up-box-shadow: rgb(52, 52, 52);
+    --tab-button-bg-color: rgb(19, 20, 24);
+    --tab-button-hover-bg-color: rgb(31, 33, 35);
+    --tab-button-selected-bg-color: rgba(255, 255, 255, 0.873);
+    --tab-button-text-color: white;
+    --project-item-bg-color: rgb(19, 20, 24);
+    --project-item-hover-color: rgb(31, 33, 35);
+    --project-item-left-title-color: rgb(255, 255, 255);
+    --project-item-left-text-color: rgb(142, 142, 142);
+    --footer-text-color: #646464;
+    --footer-text-hover-color: rgba(255, 255, 255, 0.812);
+    --icon-1-hover-color: rgb(34, 39, 46);
+    --icon-2-hover-color: rgb(0, 172, 238);
+    --icon-3-hover-color: rgb(251, 114, 153);
+    --icon-4-hover-color: rgb(0, 120, 215);
+    --icon-5-hover-color: rgb(248, 113, 113);
+    --icon-6-hover-color: rgb(31, 33, 35);
+}

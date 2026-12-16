@@ -1,0 +1,63 @@
+# HomePage-Next
+
+[English](README.md) | **简体中文**
+
+[HomePage](https://github.com/xxynet/HomePage) 重制版，使用 Vue 3、TypeScript 与 Vite 实现的静态个人主页
+
+## 本地运行
+
+已在 Node.js 24 下验证。在项目根目录执行以下命令，安装依赖并启动开发服务器。
+
+```sh
+npm ci
+npm run dev
+```
+
+按 `Ctrl+C` 停止开发服务器。
+
+## 配置
+
+[src/config/index.ts](src/config/index.ts) 组装整站配置。修改 `tabs` 数组可调整标签页顺序或移除标签，移除 `profile` 属性可隐藏侧栏。各文件的职责如下。
+
+| 文件 | 内容 |
+| --- | --- |
+| [site.ts](src/config/site.ts) | 元数据、音效、页脚 |
+| [theme.ts](src/config/theme.ts) | 主题设置、目标主题图标和按钮提示文字 |
+| [profile.ts](src/config/profile.ts) | 侧栏、欢迎语、社交链接和贡献图 |
+| [projects.ts](src/config/projects.ts) | 项目卡片分组和技能图 |
+| [intro.ts](src/config/intro.ts) | 个人介绍、兴趣和语言能力 |
+| [faq.ts](src/config/faq.ts) | 常见问题与回答 |
+
+字段类型见 [types/config.ts](src/types/config.ts) 和 [types/content.ts](src/types/content.ts)。可将图片和音效放在 `public/` 下，使用相对路径，例如 `img/blog.svg`。内置图标从 [assets/icons](src/assets/icons) 导入。仅使用可信链接。
+
+配色在 [themes.css](src/assets/styles/themes.css) 中维护，通用样式与响应式规则分别见同目录的 `main.css` 和 `responsive.css`。
+
+| 字段 | 用途 |
+| --- | --- |
+| `meta` | 页面语言、浏览器标题、描述、关键词和网站图标 |
+| `profile` | 头像、资料、标签和时间线。移除此字段可隐藏侧栏 |
+| `header` | 欢迎语、介绍行、社交链接和贡献图。删除 `banner` 可隐藏贡献图 |
+| `tabs` | 每项含 `label` 和 `sections`。仅剩一个标签时自动隐藏导航 |
+| `footer` | 页脚富文本，设为空数组可隐藏 |
+| `sounds` | 移除对应字段可关闭单个音效，设为 `{}` 可关闭全部音效 |
+| `theme` | `enabled` 控制图标按钮是否显示，`actions` 按点击后切换到的主题配置图标和提示文字。`defaultMode` 可选 `auto`、`light`、`dark`。`auto` 在加载时按照本地小时和 `nightStart`、`nightEnd` 判断。手动选择保存在 `localStorage` 的 `homepage-theme`，优先于默认值 |
+
+每个标签页可任意组合 `cards`、`image`、`article` 和 `faq` 区块。以下对象可加入任意 `sections` 数组。
+
+```ts
+{
+  kind: 'cards',
+  title: 'Tools',
+  items: [
+    { title: 'Example', description: 'My tool', href: 'https://example.org', image: 'img/home.svg' }
+  ]
+}
+```
+
+富文本由普通字符串和对象组成。例如 `['Hello ', { text: 'World', style: 'accent' }]`。可用样式有 `gradient`、`accent`、`badge`、`highlight`。链接使用 `{ text: 'Example', href: 'https://example.org' }`。所有文本按纯文本渲染。
+
+## 发布
+
+执行 `npm run build` 进行类型检查和构建。使用 `npm run preview` 在本地预览生产版本。
+
+将 `dist/` 目录中的内容部署到静态服务器的根路径或以斜杠结尾的子目录。配置会在构建时打包，修改后需重新构建并部署。
