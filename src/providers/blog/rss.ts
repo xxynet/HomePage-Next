@@ -15,6 +15,20 @@ function xmlBase(element: Element, responseUrl: string) {
   return bases.reduceRight((parent, base) => webUrl(base, parent) ?? parent, responseUrl)
 }
 
+function atomText(element?: Element) {
+  const text = element?.textContent?.trim() ?? ''
+  const type = element?.getAttribute('type')
+  if (type === 'html' || type === 'text/html') return parseHtml(text)
+  const image = type === 'xhtml' ? element?.querySelector('img[src]')?.getAttribute('src') : undefined
+  return { text, image: image ?? undefined }
+}
+
+function imageUrl(element: Element | undefined, base: string) {
+  if (!element) return
+  const value = element.getAttribute('url') || element.getAttribute('href')
+  return webUrl(value ?? undefined, xmlBase(element, base))
+}
+
 function parseItem(item: Element, base: string): BlogPost | undefined {
   const children = Array.from(item.children)
   const text = (name: string) => children.find(node => node.localName === name)?.textContent?.trim() ?? ''
@@ -25,11 +39,12 @@ function parseItem(item: Element, base: string): BlogPost | undefined {
     ?? webUrl(text('guid'))
   if (!link) return
 
-  const title = children.find(node => node.localName === 'title')
-  const titleText = title?.textContent?.trim() ?? ''
-  const isHtmlTitle = item.localName === 'entry' && title?.getAttribute('type') === 'html'
-  const description = parseHtml(text('description') || text('summary'))
-  const content = parseHtml(text('encoded') || text('content'))
+  const atom = item.localName === 'entry'
+  const field = (name: string) => children.find(node =>
+    node.localName === name && node.namespaceURI === item.namespaceURI)
+  const title = atom ? atomText(field('title')).text : text('title')
+  const description = atom ? atomText(field('summary')) : parseHtml(text('description') || text('summary'))
+  const content = atom ? atomText(field('content')) : parseHtml(text('encoded') || text('content'))
   const media = children.find(node =>
     (node.localName === 'thumbnail' || node.localName === 'content') && node.hasAttribute('url') &&
     (!node.hasAttribute('medium') || node.getAttribute('medium') === 'image') &&
@@ -39,12 +54,12 @@ function parseItem(item: Element, base: string): BlogPost | undefined {
     node.getAttribute('type')?.startsWith('image/'))
 
   return {
-    title: isHtmlTitle ? parseHtml(titleText).text : titleText,
+    title,
     link,
     date: dateOnly(text('pubDate') || text('published') || text('updated') || text('date')),
     excerpt: description.text || content.text.slice(0, 300),
-    cover: webUrl(media?.getAttribute('url') || enclosure?.getAttribute('url') ||
-      enclosure?.getAttribute('href') || description.image || content.image, link),
+    cover: imageUrl(media, base) ?? imageUrl(enclosure, base) ??
+      webUrl(description.image || content.image, link),
   }
 }
 
