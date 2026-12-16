@@ -58,6 +58,24 @@ npm run dev
 
 ## 发布
 
+### Fork 并部署到 Vercel
+
+1. 将 [HomePage-Next](https://github.com/xxynet/HomePage-Next/fork) Fork 到自己的 GitHub 账号。
+2. 在 Fork 的仓库中编辑 [src/config/](src/config/)，将个人资料、头像、链接、项目和网站元数据替换为自己的内容。按需替换 [public/](public/) 中的图片，并将改动提交到 `main`。
+3. 打开 [Vercel 新建项目页面](https://vercel.com/new)，连接 GitHub，找到自己 Fork 的仓库并点击 **Import**。如果列表中没有该仓库，请授予 Vercel 访问该仓库的权限。
+4. 核对下方构建设置，点击 **Deploy**。部署完成后，打开生成的 `.vercel.app` 网址查看主页。
+
+| 设置项 | 值 |
+| --- | --- |
+| Framework Preset | Vite |
+| Root Directory | `./` |
+| Build Command | `npm run build` |
+| Output Directory | `dist` |
+
+无需配置环境变量。将 `main` 设为生产分支后，每次向自己仓库的 `main` 推送或合并改动，Vercel 都会自动重新部署网站。
+
+### 部署到静态服务器
+
 执行 `npm run build` 进行类型检查和构建。使用 `npm run preview` 在本地预览生产版本。
 
 将 `dist/` 目录中的内容部署到静态服务器的根路径或以斜杠结尾的子目录。配置会在构建时打包，修改后需重新构建并部署。

@@ -58,6 +58,24 @@ Rich text combines strings and objects, as in `['Hello ', { text: 'World', style
 
 ## Deployment
 
+### Fork and deploy to Vercel
+
+1. [Fork HomePage-Next](https://github.com/xxynet/HomePage-Next/fork) to your GitHub account.
+2. In your fork, edit [src/config/](src/config/) to replace the profile, avatar, links, projects, and site metadata with your own. Update any images in [public/](public/) and commit your changes to `main`.
+3. Open [Vercel New Project](https://vercel.com/new), connect GitHub, and click **Import** next to your fork. If it is missing, grant Vercel access to the fork.
+4. Check the build settings below, then click **Deploy**. Open the generated `.vercel.app` URL to review your site.
+
+| Setting | Value |
+| --- | --- |
+| Framework Preset | Vite |
+| Root Directory | `./` |
+| Build Command | `npm run build` |
+| Output Directory | `dist` |
+
+No environment variables are required. With `main` set as the production branch, Vercel automatically redeploys your site whenever you push or merge changes to `main` in your fork.
+
+### Deploy to a static host
+
 Run `npm run build` to check types and build the site. Use `npm run preview` to inspect the production build locally.
 
 Deploy the contents of `dist/` to a static host at the site root or under a subdirectory with a trailing slash. Configuration is bundled at build time, so rebuild and redeploy after making changes.
