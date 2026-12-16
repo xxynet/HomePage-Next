@@ -26,6 +26,7 @@ Press `Ctrl+C` to stop the server.
 | [profile.ts](src/config/profile.ts) | Sidebar, greeting, social links, and contribution graph |
 | [projects.ts](src/config/projects.ts) | Project card groups and skills graphic |
 | [intro.ts](src/config/intro.ts) | Personal introduction, interests, and language proficiency |
+| [blog.ts](src/config/blog.ts) | WordPress or RSS feed, display options, and labels |
 | [faq.ts](src/config/faq.ts) | Questions and answers |
 
 See [types/config.ts](src/types/config.ts) and [types/content.ts](src/types/content.ts) for field types. Store images and sounds in `public/` and reference them with relative paths such as `img/blog.svg`. Import built-in icons from [assets/icons](src/assets/icons). Use only trusted URLs.
@@ -42,7 +43,7 @@ Edit [themes.css](src/assets/styles/themes.css) for colors, `main.css` for share
 | `sounds` | Omit an individual sound to disable it, or use `{}` to disable all sounds. |
 | `theme` | Set `enabled` to show or hide the theme button. Each entry in `actions` specifies the icon and tooltip for the theme the button switches to. Set `defaultMode` to `auto`, `light`, or `dark`. On page load, `auto` uses the local hour and the `nightStart` and `nightEnd` settings. A manual selection takes precedence and is stored in `localStorage` under `homepage-theme`. |
 
-Each tab can combine `cards`, `image`, `article`, and `faq` sections. Add the following object to any `sections` array.
+Each tab can combine `cards`, `image`, `article`, `blog`, and `faq` sections. Add the following object to any `sections` array.
 
 ```ts
 {
@@ -55,6 +56,25 @@ Each tab can combine `cards`, `image`, `article`, and `faq` sections. Add the fo
 ```
 
 Rich text combines strings and objects, as in `['Hello ', { text: 'World', style: 'accent' }]`. Supported styles are `gradient`, `accent`, `badge`, and `highlight`. For links, use `{ text: 'Example', href: 'https://example.org' }`. Text is rendered as plain text.
+
+### Blog sources
+
+In [blog.ts](src/config/blog.ts), set `enabled` to `false` to hide the tab. Change `label` for the tab name and the section's `url` for the blog link. Choose one `source` in that section. When migrating from the previous configuration, replace `api` with `source` and reuse the endpoint as `source.url`.
+
+```ts
+source: { type: 'wordpress', url: 'https://example.org/wp-json/wp/v2/posts' },
+// Or use an RSS or Atom feed
+// source: { type: 'rss', url: 'https://example.org/atom.xml' },
+```
+
+The browser fetches the source directly. Cross-origin sources must allow requests from your homepage via CORS.
+
+- **WordPress** loads one page per request. Expose the `X-WP-TotalPages` response header for pagination. Covers use featured images.
+- **RSS / Atom** loads the feed once and paginates its entries locally. Only entries included in the feed are available. Covers come from media thumbnails, image enclosures, or images in the summary or content, when available.
+
+- Customize `title`, `icon`, and `labels`. Keep `{page}` and `{total}` in the page counter. An empty `labels.visit` hides the blog link.
+- Set `pageSize` (1–100), `showDate`, `showExcerpt`, `showCover`, and `openInNewTab`.
+- Posts load when you open the tab or change pages. Set `timeoutMs` in milliseconds and `cacheDuration` in seconds (default 1800, 0 disables caching). If a refresh fails, the last saved copy of that page stays visible. Publishing a post requires no homepage rebuild.
 
 ## Deployment
 

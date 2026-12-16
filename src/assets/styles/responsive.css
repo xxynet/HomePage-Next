@@ -30,7 +30,7 @@
     }
 
     .tab-button {
-        padding: 10px 16px;
+        padding: 10px clamp(4px, 2vw, 16px);
         font-size: 14px;
         min-height: 40px;
     }
