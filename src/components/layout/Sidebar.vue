@@ -17,10 +17,10 @@ const open = defineModel<boolean>({ required: true })
           <Icon :src="fact.icon" />{{ fact.text }}
         </div>
       </div>
-      <DateCountdown v-if="profile.countdown" />
       <div v-if="profile.tags.length" class="left-div left-tag">
         <span v-for="(tag, i) in profile.tags" :key="i" class="left-tag-item">{{ tag }}</span>
       </div>
+      <DateCountdown v-if="profile.countdown" />
       <div v-if="profile.timeline.length" class="left-div left-time">
         <ul id="line">
           <li v-for="(entry, i) in profile.timeline" :key="i">
