@@ -17,6 +17,7 @@ export interface Site {
     label: string
     menuIcon: string
     facts: { icon: string; text: string }[]
+    countdown?: boolean
     tags: string[]
     timeline: { date: string; text: string }[]
   }
