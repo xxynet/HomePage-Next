@@ -22,6 +22,7 @@ export const profile: Site['profile'] = {
       text: "Unknown"
     }
   ],
+  countdown: true,
   tags: [
     "Developer",
     "Student",

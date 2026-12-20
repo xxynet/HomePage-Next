@@ -38,6 +38,7 @@ Edit [themes.css](src/assets/styles/themes.css) for colors, `main.css` for share
 | `meta` | Set the page language, browser title, description, keywords, and favicon. |
 | `profile` | Set the avatar, personal details, tags, and timeline. Omit this field to hide the sidebar. |
 | `header` | Set the greeting, introductory lines, social links, and contribution graph. Omit `banner` to hide the graph. |
+| `profile.countdown` | Set to `true` to show elapsed progress and time remaining for the current year, month and day in the visitor’s local time. Set to `false` or omit to hide. |
 | `tabs` | Each tab has a `label` and `sections`. Navigation hides automatically when only one tab remains. |
 | `footer` | Supply rich text or use an empty array to hide the footer. |
 | `sounds` | Omit an individual sound to disable it, or use `{}` to disable all sounds. |

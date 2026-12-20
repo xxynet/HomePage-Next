@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { Site } from '../../types'
+import DateCountdown from '../ui/DateCountdown.vue'
 import Icon from '../common/Icon.vue'
 
 defineProps<{ profile: NonNullable<Site['profile']> }>()
@@ -16,6 +17,7 @@ const open = defineModel<boolean>({ required: true })
           <Icon :src="fact.icon" />{{ fact.text }}
         </div>
       </div>
+      <DateCountdown v-if="profile.countdown" />
       <div v-if="profile.tags.length" class="left-div left-tag">
         <span v-for="(tag, i) in profile.tags" :key="i" class="left-tag-item">{{ tag }}</span>
       </div>
